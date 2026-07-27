@@ -23,6 +23,10 @@ The included rate limit is an intentionally small in-memory guard for a single i
 
 Attachments are represented by a URL to keep user files out of the web process. In production, issue a direct-to-object-storage upload URL and send the resulting URL in `attachmentUrl`.
 
+## Fixed-price offers
+
+Offer pages live at `/offers/landing-page-sprint` and `/offers/product-audit`. Their checkout buttons use `/api/checkout/[slug]`, which reads the matching `PAYMENT_URL_*` variable server-side before redirecting to the payment provider. Configure provider webhooks to update your fulfilment process; no payment details touch this application.
+
 ## Deploy
 
 Deploy the repository to Vercel and configure `DATABASE_URL`, `LEAD_WEBHOOK_URL`, and `NEXT_PUBLIC_SITE_URL` in the Vercel project settings. Never commit production environment values.

@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+import { fixedOffers } from "@/lib/content";
+export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const offer = fixedOffers.find(item => item.slug === slug); if (!offer) return NextResponse.json({ error: "Offer not found." }, { status: 404 }); const checkoutUrl = process.env[offer.paymentEnv]; if (!checkoutUrl) return NextResponse.redirect(new URL(`/brief?service=${offer.serviceSlug}&checkout=unavailable`, _request.url)); try { return NextResponse.redirect(new URL(checkoutUrl)); } catch { return NextResponse.json({ error: "Checkout is not configured correctly." }, { status: 503 }); } }

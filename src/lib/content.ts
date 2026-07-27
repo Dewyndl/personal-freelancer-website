@@ -21,6 +21,7 @@ export type CaseStudy = {
   stack: string[];
   liveUrl?: string;
 };
+export type FixedOffer = { slug: string; serviceSlug: string; title: string; price: number; deliveryDays: number; inclusions: string[]; paymentEnv: string; };
 
 export const services: Service[] = [
   {
@@ -89,6 +90,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: "A fast, editable launch surface that could be deployed and iterated without a large engineering team.",
     stack: ["Next.js", "Tailwind CSS", "Vercel"]
   }
+];
+
+export const fixedOffers: FixedOffer[] = [
+  { slug: "landing-page-sprint", serviceSlug: "landing-page", title: "Landing page sprint", price: 950, deliveryDays: 7, inclusions: ["One conversion-focused page", "Responsive implementation", "Technical SEO and analytics hooks", "Vercel deployment"], paymentEnv: "PAYMENT_URL_LANDING_PAGE_SPRINT" },
+  { slug: "product-audit", serviceSlug: "product-audit", title: "Product audit", price: 520, deliveryDays: 5, inclusions: ["Product and technical review", "Prioritised opportunity list", "Written recommendations", "60-minute walkthrough"], paymentEnv: "PAYMENT_URL_PRODUCT_AUDIT" }
 ];
 
 export const site = {
