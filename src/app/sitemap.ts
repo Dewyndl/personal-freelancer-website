@@ -1,0 +1,3 @@
+import type { MetadataRoute } from "next";
+import { caseStudies, services, site } from "@/lib/content";
+export default function sitemap(): MetadataRoute.Sitemap { const staticPages = ["", "/services", "/work", "/brief"]; return [...staticPages.map(path => ({ url: `${site.url}${path}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: path === "" ? 1 : .8 })), ...services.map(service => ({ url: `${site.url}/services/${service.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: .7 })), ...caseStudies.map(item => ({ url: `${site.url}/work/${item.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: .6 }))]; }
