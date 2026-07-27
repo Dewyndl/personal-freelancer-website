@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.role}`, template: `%s | ${site.name}` },
   description: "Independent product engineering for clear, fast web products.",
-  openGraph: { type: "website", siteName: site.name, title: `${site.name} — ${site.role}`, description: "Independent product engineering for clear, fast web products." }
+  openGraph: { type: "website", siteName: site.name, title: `${site.name} — ${site.role}`, description: "Independent product engineering for clear, fast web products.", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Alex Morgan — Independent product engineer" }] },
+  twitter: { card: "summary_large_image", title: `${site.name} — ${site.role}`, description: "Independent product engineering for clear, fast web products.", images: ["/opengraph-image"] }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
