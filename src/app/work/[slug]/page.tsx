@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { caseStudies } from "@/lib/content";
+export function generateStaticParams() { return caseStudies.map(({ slug }) => ({ slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const item = caseStudies.find(entry => entry.slug === (await params).slug); return item ? { title: item.title, description: item.outcome, alternates: { canonical: `/work/${item.slug}` } } : {}; }
+export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) { const item = caseStudies.find(entry => entry.slug === (await params).slug); if (!item) notFound(); return <><SiteHeader /><main className="shell py-20 md:py-32"><p className="eyebrow">{item.services.join(" / ")}</p><h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-tight md:text-7xl">{item.title}</h1><div className="mt-16 grid gap-10 md:grid-cols-3"><section><p className="eyebrow">The problem</p><p className="prose mt-3 text-base">{item.problem}</p></section><section><p className="eyebrow">The approach</p><p className="prose mt-3 text-base">{item.solution}</p></section><section><p className="eyebrow">The result</p><p className="prose mt-3 text-base">{item.outcome}</p></section></div><section className="section mt-20"><p className="eyebrow">Stack</p><div className="mt-4 flex flex-wrap gap-2">{item.stack.map(technology => <span className="rounded-full border border-white/10 px-3 py-2 text-sm" key={technology}>{technology}</span>)}</div></section></main><SiteFooter /></>; }
