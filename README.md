@@ -27,6 +27,10 @@ Attachments are represented by a URL to keep user files out of the web process. 
 
 Offer pages live at `/offers/landing-page-sprint` and `/offers/product-audit`. Their checkout buttons use `/api/checkout/[slug]`, which reads the matching `PAYMENT_URL_*` variable server-side before redirecting to the payment provider. Configure provider webhooks to update your fulfilment process; no payment details touch this application.
 
+## Private lead review
+
+`/admin` lists the latest 100 leads and is protected by HTTP Basic authentication. Set a strong `ADMIN_PASSWORD` in the deployment platform; without it, the route returns 404.
+
 ## Deploy
 
 Deploy the repository to Vercel and configure `DATABASE_URL`, `LEAD_WEBHOOK_URL`, and `NEXT_PUBLIC_SITE_URL` in the Vercel project settings. Never commit production environment values.

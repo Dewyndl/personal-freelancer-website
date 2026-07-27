@@ -20,6 +20,13 @@ export async function saveLead(lead: LeadRecord) {
   return result.rows[0].id;
 }
 
+export async function listLeads() {
+  const db = database();
+  if (!db) return [];
+  const result = await db.query<{ id: string; name: string; email: string; service_slug: string | null; message: string; status: string; created_at: Date }>("SELECT id, name, email, service_slug, message, status, created_at FROM leads ORDER BY created_at DESC LIMIT 100");
+  return result.rows;
+}
+
 export async function notifyLead(lead: LeadRecord, id: string) {
   if (!process.env.LEAD_WEBHOOK_URL) return;
   const response = await fetch(process.env.LEAD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "new_lead", id, lead }), signal: AbortSignal.timeout(8_000) });
