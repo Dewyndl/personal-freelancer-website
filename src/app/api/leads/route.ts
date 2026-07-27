@@ -17,6 +17,15 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Please check the required fields and try again." }, { status: 400 });
   if (parsed.data.company) return NextResponse.json({ ok: true });
   const { consent: _consent, company: _company, attachmentUrl, ...lead } = parsed.data;
-  try { const id = await saveLead({ ...lead, attachmentUrl: attachmentUrl || undefined, source: "website" }); await notifyLead({ ...lead, attachmentUrl: attachmentUrl || undefined, source: "website" }, id); return NextResponse.json({ ok: true }); }
+  try {
+    const savedLead = { ...lead, attachmentUrl: attachmentUrl || undefined, source: "website" };
+    const id = await saveLead(savedLead);
+    try {
+      await notifyLead(savedLead, id);
+    } catch (error) {
+      console.error("Lead notification failed after the lead was saved", error);
+    }
+    return NextResponse.json({ ok: true });
+  }
   catch (error) { console.error("Lead submission failed", error); return NextResponse.json({ error: "Your message could not be sent right now. Please email hello@example.com instead." }, { status: 503 }); }
 }
