@@ -33,7 +33,7 @@ Set the provider's success and cancellation return URLs to `/payment/success` an
 
 ## Private lead review
 
-`/admin` lists the latest 100 leads and is protected by HTTP Basic authentication. Set a strong `ADMIN_PASSWORD` in the deployment platform; without it, the route returns 404.
+`/admin` lists the latest 100 leads and is protected by HTTP Basic authentication. Set a strong `ADMIN_PASSWORD` in the deployment platform; without it, the route returns 404. The status control updates each lead in PostgreSQL.
 
 ## Deploy
 

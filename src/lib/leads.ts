@@ -27,6 +27,12 @@ export async function listLeads() {
   return result.rows;
 }
 
+export async function updateLeadStatus(id: string, status: "new" | "contacted" | "qualified" | "won" | "archived") {
+  const db = database();
+  if (!db) throw new Error("Lead storage is not configured.");
+  await db.query("UPDATE leads SET status = $1 WHERE id = $2", [status, id]);
+}
+
 export async function notifyLead(lead: LeadRecord, id: string) {
   if (!process.env.LEAD_WEBHOOK_URL) return;
   const response = await fetch(process.env.LEAD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "new_lead", id, lead }), signal: AbortSignal.timeout(8_000) });
