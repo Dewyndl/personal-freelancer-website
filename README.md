@@ -15,6 +15,8 @@ npm run dev
 
 The public routes are `/`, `/services`, `/work`, and `/brief`. Service and case pages are statically generated; `/sitemap.xml` and `/robots.txt` are generated automatically.
 
+The built-in consent prompt stores the visitor's analytics preference in a first-party cookie and local storage. Wire your analytics provider so it only initializes when that preference is `granted`.
+
 ## Lead delivery
 
 `POST /api/leads` validates brief submissions, persists them to PostgreSQL, then posts the lead to `LEAD_WEBHOOK_URL` when configured. Configure that endpoint to forward the payload to email, Telegram, or your CRM.
