@@ -1,5 +1,7 @@
 # Personal freelancer website
 
+[![CI](https://github.com/Dewyndl/personal-freelancer-website/actions/workflows/ci.yml/badge.svg)](https://github.com/Dewyndl/personal-freelancer-website/actions/workflows/ci.yml)
+
 A dark, fast, SEO-ready portfolio and service catalogue for an independent product engineer. It gives prospects a clear route from a service or case study to a qualified brief or a fixed-price provider checkout.
 
 Built with Next.js App Router, TypeScript, Tailwind CSS, PostgreSQL, and Zod.
